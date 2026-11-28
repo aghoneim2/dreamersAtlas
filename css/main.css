@@ -76,3 +76,95 @@
  .prologue-illustration{width:calc(100% - 25px);padding-bottom:29px}
  .prologue-illustration figcaption{font-size:14px;margin-top:12px}
 }
+
+
+/* Chapter I: full-width heading and a completely separate illustration block.
+   Keeping the art OUTSIDE .chapter-hero prevents horizontal flex collisions. */
+.chapter[data-scene="cafe"] .chapter-hero-cafe {
+  display:block;
+  min-height:0;
+  width:100%;
+  background:#152e43;
+  color:#fff8ed;
+  text-align:center;
+  overflow:hidden;
+}
+.chapter[data-scene="cafe"] .chapter-hero-cafe::before,
+.chapter[data-scene="cafe"] .chapter-hero-cafe::after {display:none}
+.chapter[data-scene="cafe"] .chapter-hero-cafe .chapter-hero-inner {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:900px;
+  padding:112px 24px 36px;
+  margin:0 auto;
+}
+.chapter[data-scene="cafe"] .chapter-hero-cafe h2 {
+  max-width:780px;
+  font-size:clamp(42px,6.5vw,76px);
+  line-height:1.08;
+  margin:0 auto 24px;
+  text-wrap:balance;
+}
+.cafe-artwork-panel {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:4px 22px 46px;
+  text-align:center;
+  background:linear-gradient(180deg,#152e43 0%,#26364a 70%,#3c3643 100%);
+}
+.cafe-illustration {
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  width:min(900px,100%);
+  margin:0 auto;
+}
+.cafe-illustration .memory-open {
+  display:block;
+  width:100%;
+  border:1px solid rgba(218,186,131,.50);
+  border-radius:12px;
+  box-shadow:0 18px 46px rgba(0,0,0,.28);
+  overflow:hidden;
+}
+.cafe-illustration .memory-open img {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  border:0;
+  box-shadow:none;
+  background:#554047;
+}
+.cafe-illustration figcaption {
+  margin:17px 8px 0;
+  color:#e5d4ba;
+  font:italic 17px/1.5 var(--serif);
+}
+.cafe-scroll-note {
+  color:#e8d7be;
+  font:600 11px var(--sans);
+  letter-spacing:.12em;
+  margin:26px 0 0;
+}
+.cafe-scroll-note span {margin-left:10px}
+@media (max-width:740px) {
+  .chapter[data-scene="cafe"] .chapter-hero-cafe .chapter-hero-inner {
+    padding:102px 22px 25px;
+  }
+  .chapter[data-scene="cafe"] .chapter-hero-cafe h2 {
+    font-size:clamp(38px,9vw,53px);
+    line-height:1.12;
+    max-width:500px;
+    margin-bottom:16px;
+  }
+  .cafe-artwork-panel {padding:8px 14px 34px}
+  .cafe-illustration .memory-open {border-radius:9px}
+  .cafe-illustration figcaption {font-size:16px;margin-top:14px}
+}
