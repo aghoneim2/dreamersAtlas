@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#142c42" />
+  <meta name="description" content="The Dreamer's Atlas — Volume I: The Year We Found Each Other." />
+  <title>The Dreamer's Atlas — Volume I</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" id="topbar">
+      <a class="wordmark" href="#cover" id="home-link" aria-label="Return to the cover">
+        <span class="wordmark-icon" aria-hidden="true">✧</span>
+        <span>The Dreamer's Atlas</span>
+      </a>
+      <div class="topbar-right">
+        <span class="volume-label">VOLUME I</span>
+        <button id="atlas-open" type="button" class="atlas-button" aria-haspopup="dialog" aria-controls="atlas-dialog">
+          <span class="atlas-mini-icon" aria-hidden="true">✧</span> The atlas
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section id="cover" class="cover active" aria-labelledby="cover-title">
+        <div class="cover-art" role="img" aria-label="Illustrated twilight coast, crescent moon, stars and a delicate golden thread"></div>
+        <div class="cover-vignette"></div>
+        <div class="cover-content">
+          <div class="ornament">✦ &nbsp; A STORY WRITTEN FOR ONE PERSON &nbsp; ✦</div>
+          <p class="series-kicker">A LOVE STORY IN VOLUMES</p>
+          <h1 id="cover-title">The Dreamer's<br /><em>Atlas</em></h1>
+          <div class="cover-rule"><span>✧</span></div>
+          <p class="volume-number">VOLUME I</p>
+          <h2>The Year We Found Each Other</h2>
+          <p class="cover-dates">NOVEMBER 29, 2025 — NOVEMBER 29, 2026</p>
+          <p class="cover-description">The first of a lifetime of stories.</p>
+          <button class="primary-button" id="begin-button" type="button">Open Volume I <span aria-hidden="true">→</span></button>
+        </div>
+        <span class="cover-corner cover-corner-left" aria-hidden="true">✧</span>
+        <span class="cover-corner cover-corner-right" aria-hidden="true">✧</span>
+      </section>
+
+      <section id="reading" class="reading" hidden aria-label="Our story">
+        <div id="reading-inner"></div>
+      </section>
+    </main>
+
+    <div class="reader-foot" id="reader-foot" hidden>
+      <span id="chapter-status">The story so far</span>
+      <div class="chapter-progress" id="chapter-progress" aria-label="Chapter progress"></div>
+      <span class="reader-foot-end">VOL. I</span>
+    </div>
+  </div>
+
+  <dialog id="atlas-dialog" class="atlas-dialog" aria-labelledby="atlas-title">
+    <div class="atlas-shell">
+      <button type="button" class="dialog-close" id="atlas-close" aria-label="Close the atlas">×</button>
+      <div class="atlas-heading">
+        <span class="eyebrow">A GUIDE TO THE FIRST VOLUME</span>
+        <h2 id="atlas-title">The Places Our Story Took Us</h2>
+        <p>Every little moment led us here.</p>
+      </div>
+      <div class="atlas-journey">
+        <svg class="atlas-path" viewBox="0 0 720 510" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M74 30 C 260 25, 180 154, 345 130 S 580 180, 630 240 S 420 311, 260 300 S 135 404, 455 470" fill="none" stroke="#bca071" stroke-width="2" stroke-dasharray="4 9" />
+        </svg>
+        <div id="atlas-locations" class="atlas-locations"></div>
+      </div>
+      <p class="atlas-bottom-note">Beyond these pages lie all the places we have yet to discover.</p>
+      <button type="button" id="atlas-continue" class="text-button">Begin at the prologue <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <dialog id="memory-dialog" class="memory-dialog" aria-label="Enlarged photograph">
+    <button id="memory-close" type="button" aria-label="Close enlarged photograph" class="memory-close">×</button>
+    <img id="memory-dialog-image" alt="" />
+  </dialog>
+
+  <script defer src="./js/main.js"></script>
+</body>
+</html>
