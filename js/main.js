@@ -84,10 +84,11 @@
     </figure>` : '';
     const next = index === story.chapters.length - 1 ? 'One Last Chapter' : story.chapters[index+1].title;
     return `<article class="chapter" data-scene="${escapeHtml(id)}" id="scene-${escapeHtml(id)}" aria-labelledby="title-${escapeHtml(id)}" hidden>
-      <div class="chapter-hero ${id==='prologue'?'chapter-hero-prologue':''} ${id==='cafe'?'chapter-hero-cafe':''}" style="--scene-image:url('./assets/scenes/${escapeHtml(id)}.svg')">
-        <div class="chapter-hero-inner"><span class="chapter-index">${escapeHtml(ch.number)}</span><h2 id="title-${escapeHtml(id)}">${escapeHtml(ch.title)}</h2><div class="chapter-date">${escapeHtml(ch.date)}</div>${id==='prologue'?'':'<div class="chapter-scroll-note">SCROLL TO READ &nbsp; ↓</div>'}</div>
-        ${prologueArtwork}${cafeArtwork}
+      <div class="chapter-hero ${id==='prologue'?'chapter-hero-prologue':''} ${id==='cafe'?'chapter-hero-cafe':''}" style="--scene-image:${id==='cafe'?'none':`url('./assets/scenes/${escapeHtml(id)}.svg')`}">
+        <div class="chapter-hero-inner"><span class="chapter-index">${escapeHtml(ch.number)}</span><h2 id="title-${escapeHtml(id)}">${escapeHtml(ch.title)}</h2><div class="chapter-date">${escapeHtml(ch.date)}</div>${id==='prologue'||id==='cafe'?'':'<div class="chapter-scroll-note">SCROLL TO READ &nbsp; ↓</div>'}</div>
+        ${prologueArtwork}
       </div>
+      ${id==='cafe'?`<div class="cafe-artwork-panel">${cafeArtwork}<p class="cafe-scroll-note">SCROLL TO READ <span aria-hidden="true">↓</span></p></div>`:''}
       <div class="chapter-prose"><div class="prose-topline"><span>The story so far</span></div>${prose}<div class="chapter-flourish" aria-hidden="true">✧</div></div>
       <nav class="chapter-footer" aria-label="Story navigation"><button class="back-button" data-back="${index-1}" type="button">← Previous</button><button class="next-button" data-go="${index+1}" type="button">${escapeHtml(next)} &nbsp; →</button></nav>
     </article>`;
