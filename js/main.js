@@ -67,17 +67,26 @@
     // The Prologue's approved illustration is intentionally shown uncropped, not as a background:
     // both people, their phones and the connecting golden thread remain visible on narrow phones.
     const prologueArtwork = id === 'prologue' ? `<figure class="prologue-illustration">
-      <button type="button" class="memory-open" data-memory-src="./assets/scenes/prologue-texting.webp" data-memory-alt="A bearded man in a blue shirt and a woman wearing a burgundy hijab and green cardigan smile at their phones in separate cozy rooms, connected by a glowing golden thread." aria-label="Enlarge the illustration of our first messages">
-        <img src="./assets/scenes/prologue-texting.webp" width="1448" height="1086" alt="A bearded man in a blue shirt and a woman wearing a burgundy hijab and green cardigan smile at their phones in separate cozy rooms, connected by a glowing golden thread." decoding="async" fetchpriority="high" />
+      <button type="button" class="memory-open" data-memory-src="./assets/scenes/prologue-texting.webp?v=2" data-memory-alt="A bearded man in a blue shirt and a woman wearing a burgundy hijab and green cardigan smile at their phones in separate cozy rooms, connected by a glowing golden thread." aria-label="Enlarge the illustration of our first messages">
+        <img src="./assets/scenes/prologue-texting.webp?v=2" width="1448" height="1086" alt="A bearded man in a blue shirt and a woman wearing a burgundy hijab and green cardigan smile at their phones in separate cozy rooms, connected by a glowing golden thread." decoding="async" fetchpriority="high" />
         <span class="memory-expand" aria-hidden="true">View illustration ↗</span>
       </button>
       <figcaption>Two conversations. One improbable beginning.</figcaption>
     </figure>` : '';
+    // Chapter I previously used its cafe scene only as a dimmed CSS background.
+    // Present it as a readable, uncropped illustration as well, with optional enlargement.
+    const cafeArtwork = id === 'cafe' ? `<figure class="cafe-illustration">
+      <button type="button" class="memory-open" data-memory-src="./assets/scenes/cafe.svg?v=2" data-memory-alt="An atmospheric illustration inspired by Yaffa Cafe, with a warm interior, window, and two cups representing s'mores hot chocolate and Palestinian mint tea." aria-label="Enlarge the Yaffa Cafe illustration">
+        <img src="./assets/scenes/cafe.svg?v=2" width="1600" height="900" alt="Illustrated recollection of Yaffa Cafe: a glowing window, cozy interior, and two cups." decoding="async" />
+        <span class="memory-expand" aria-hidden="true">View illustration ↗</span>
+      </button>
+      <figcaption>Two cups. Ten minutes. A moment I never forgot.</figcaption>
+    </figure>` : '';
     const next = index === story.chapters.length - 1 ? 'One Last Chapter' : story.chapters[index+1].title;
     return `<article class="chapter" data-scene="${escapeHtml(id)}" id="scene-${escapeHtml(id)}" aria-labelledby="title-${escapeHtml(id)}" hidden>
-      <div class="chapter-hero ${id==='prologue'?'chapter-hero-prologue':''}" style="--scene-image:url('./assets/scenes/${escapeHtml(id)}.svg')">
+      <div class="chapter-hero ${id==='prologue'?'chapter-hero-prologue':''} ${id==='cafe'?'chapter-hero-cafe':''}" style="--scene-image:url('./assets/scenes/${escapeHtml(id)}.svg')">
         <div class="chapter-hero-inner"><span class="chapter-index">${escapeHtml(ch.number)}</span><h2 id="title-${escapeHtml(id)}">${escapeHtml(ch.title)}</h2><div class="chapter-date">${escapeHtml(ch.date)}</div>${id==='prologue'?'':'<div class="chapter-scroll-note">SCROLL TO READ &nbsp; ↓</div>'}</div>
-        ${prologueArtwork}
+        ${prologueArtwork}${cafeArtwork}
       </div>
       <div class="chapter-prose"><div class="prose-topline"><span>The story so far</span></div>${prose}<div class="chapter-flourish" aria-hidden="true">✧</div></div>
       <nav class="chapter-footer" aria-label="Story navigation"><button class="back-button" data-back="${index-1}" type="button">← Previous</button><button class="next-button" data-go="${index+1}" type="button">${escapeHtml(next)} &nbsp; →</button></nav>
